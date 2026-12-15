@@ -1,0 +1,3 @@
+import(stats)
+export(smooth_motion)
+export(fit_motion)
