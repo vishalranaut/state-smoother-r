@@ -16,3 +16,11 @@ for (i in 1:5) {
 }
 stopifnot(fit_motion(t, x)$fit$loglik >= smooth_motion(t, x)$loglik - 1e-6,
           inherits(try(smooth_motion(rep(1, 5), x), silent = TRUE), "try-error"))
+
+times <- c(0, .5, 2, 4)
+xy <- cbind(c(1, NA, 2, 5), c(NA, 3, -1, 0))
+joint <- smooth_motion(times, xy)
+for (axis in 1:2) {
+  single <- smooth_motion(times, xy[, axis, drop = FALSE])
+  stopifnot(max(abs(joint$smoothed[, c(axis, axis + 2)] - single$smoothed)) < 1e-9)
+}
